@@ -20,8 +20,7 @@ const defaultOptions = {
 
 function Editor(props) {
     const mergedOptions = {...defaultOptions, ...props.options};
-    const {value, commit, highlight, i18nRegistry, dataSourcesDataLoader} = props;
-
+    const {value, commit, i18nRegistry, dataSourcesDataLoader} = props;
     const [isOpen, setIsOpen] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const [options, setOptions] = useState([]);
@@ -36,16 +35,28 @@ function Editor(props) {
             setIsLoading(false);
             setOptions(values);
 
+            if (!values?.iconSources?.[0]) {
+                return;
+            }
             if (!icons.length) {
                 setIcons(values.iconSources[0]);
                 setSelectedIconSource(values.iconSourceNames[0]);
             }
 
-            if (!selectedIcon && !Array.isArray(value)) {
-                setIcons(values.iconSources[values.iconSourceNames.indexOf(value.sourceName)]);
-                setSelectedIconSource(value.sourceName);
-                setSelectedIcon(value);
+            const hasValidValue = value && !Array.isArray(value) && typeof value === 'object' && value.sourceName;
+            const hasNoSelectedIcon = !selectedIcon;
+            if (!hasValidValue || !hasNoSelectedIcon) {
+                return;
             }
+
+            const sourceIndex = values.iconSourceNames.indexOf(value.sourceName);
+            if (sourceIndex < 0 || !values.iconSources[sourceIndex]) {
+                return;
+            }
+
+            setIcons(values.iconSources[sourceIndex]);
+            setSelectedIconSource(value.sourceName);
+            setSelectedIcon(value);
         });
     }, [mergedOptions]);
 
@@ -58,6 +69,10 @@ function Editor(props) {
     }
 
     function handleIconSourceSelection(index) {
+        if (!options.iconSources?.[index]) {
+            return;
+        }
+
         setIcons(options.iconSources[index]);
         setSelectedIconSource(options.iconSourceNames[index]);
         setSearchString('');
@@ -76,38 +91,53 @@ function Editor(props) {
     return (
         <>
             <DropDown.Stateless isOpen={isOpen} onToggle={() => setIsOpen(!isOpen)} onClose={() => false}>
-                <DropDown.Header>{selectedIcon?.label}</DropDown.Header>
-                <DropDown.Contents scrollable={true} className{...style.dropdownContent}>
+                <DropDown.Header>{selectedIcon?.label || 'Select Icon'}</DropDown.Header>
+                <DropDown.Contents scrollable={true} className={style.dropdownContent}>
                     <div className={style.stickyHeader}>
                         <div className={style.tabs}>
                             {options.iconSourceNames?.map((option, index) =>
-                                <button onClick={() => handleIconSourceSelection(index)} type="button"
-                                        data-selected={selectedIconSource === option}
-                                        data-selected-source={selectedIcon?.sourceName === option}
-                                        className={style.tab}>
+                                <button
+                                    onClick={() => handleIconSourceSelection(index)}
+                                    type="button"
+                                    data-selected={selectedIconSource === option}
+                                    data-selected-source={selectedIcon?.sourceName === option}
+                                    key={option}
+                                    className={style.tab}>
                                     {option}
                                 </button>
                             )}
                         </div>
 
-                        <input onInput={e => setSearchString(e.target.value)}
-                               value={searchString} type="text" placeholder="search..."
-                               className={style.searchInput}/>
+                        <input
+                            onChange={e => setSearchString(e.target.value)}
+                            value={searchString}
+                            type="text"
+                            placeholder="Search..."
+                            className={style.searchInput}
+                        />
                     </div>
 
                     <ul className={style.iconList}>
-                        {icons.filter(icon => icon.label.toLowerCase().includes(searchString)).map((item) => {
-                            return (
-                                <li title={item.label} className={style.iconWrapper}>
-                                    <button onClick={() => handleIconSelection(item)} type="button"
+                        {(icons || [])
+                            .filter(icon => icon?.label?.toLowerCase().includes(searchString.toLowerCase()))
+                            .map((item) => {
+                                const key = `${item.sourceName}-${item.resourceUri}`;
+                                return (
+                                    <li title={item.label} className={style.iconWrapper} key={key}>
+                                        <button
+                                            onClick={() => handleIconSelection(item)}
+                                            type="button"
                                             data-selected={selectedIcon?.resourceUri === item?.resourceUri}
                                             className={style.iconButton}>
-                                            <span className={style.icon}
-                                                  dangerouslySetInnerHTML={{__html: item.icon}}></span>
-                                    </button>
-                                </li>
-                            );
-                        })}
+                                            <span
+                                                className={style.icon}
+                                                dangerouslySetInnerHTML={{__html: item.icon}}>
+                                            </span>
+                                        </button>
+                                    </li>
+                                );
+                            })
+                        }
                     </ul>
                 </DropDown.Contents>
             </DropDown.Stateless>
@@ -116,7 +146,14 @@ function Editor(props) {
 }
 
 Editor.propTypes = {
-    value: PropTypes.string,
+    value: PropTypes.oneOfType([
+        PropTypes.array,
+        PropTypes.shape({
+            resourceUri: PropTypes.string,
+            sourceName: PropTypes.string,
+            label: PropTypes.string,
+        })
+    ]),
     commit: PropTypes.func.isRequired,
     i18nRegistry: PropTypes.object.isRequired,
     options: PropTypes.shape({
@@ -127,6 +164,8 @@ Editor.propTypes = {
             }),
         ),
     }).isRequired,
+    focusedNodePath: PropTypes.string,
+    dataSourcesDataLoader: PropTypes.object.isRequired,
 };
 
 const neosifier = neos((globalRegistry) => ({
