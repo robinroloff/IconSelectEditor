@@ -1,2 +1,272 @@
-(()=>{var te=Object.create;var k=Object.defineProperty;var oe=Object.getOwnPropertyDescriptor;var re=Object.getOwnPropertyNames;var ie=Object.getPrototypeOf,se=Object.prototype.hasOwnProperty;var ne=(e,o)=>()=>(e&&(o=e(e=0)),o);var l=(e,o)=>()=>(o||e((o={exports:{}}).exports,o),o.exports);var ce=(e,o,i,s)=>{if(o&&typeof o=="object"||typeof o=="function")for(let d of re(o))!se.call(e,d)&&d!==i&&k(e,d,{get:()=>o[d],enumerable:!(s=oe(o,d))||s.enumerable});return e};var u=(e,o,i)=>(i=e!=null?te(ie(e)):{},ce(o||!e||!e.__esModule?k(i,"default",{value:e,enumerable:!0}):i,e));function c(e){return(...o)=>{if(window["@Neos:HostPluginAPI"]&&window["@Neos:HostPluginAPI"][`@${e}`])return window["@Neos:HostPluginAPI"][`@${e}`](...o);throw new Error("You are trying to read from a consumer api that hasn't been initialized yet!")}}var g=ne(()=>{});var B=l((Ue,N)=>{g();N.exports=c("vendor")().React});var W=l((Ve,S)=>{g();S.exports=c("vendor")().PropTypes});var v=l((qe,E)=>{g();E.exports=c("NeosProjectPackages")().ReactUiComponents});var j=l((Je,w)=>{g();w.exports=c("NeosProjectPackages")().NeosUiDecorators});var Y=l((Ke,z)=>{g();z.exports=c("vendor")().reactRedux});var H=l(($e,U)=>{g();U.exports=c("NeosProjectPackages")().NeosUiReduxStore});g();var Z=c("manifest");var r=u(B()),n=u(W()),p=u(v()),q=u(j());var a={grid:"medienreaktor-iconselecteditor-7yFpEq-grid",color:"medienreaktor-iconselecteditor-7yFpEq-color",list:"medienreaktor-iconselecteditor-7yFpEq-list",dropdownContent:"medienreaktor-iconselecteditor-7yFpEq-dropdownContent",error:"medienreaktor-iconselecteditor-7yFpEq-error",disabled:"medienreaktor-iconselecteditor-7yFpEq-disabled",loading:"medienreaktor-iconselecteditor-7yFpEq-loading",tabs:"medienreaktor-iconselecteditor-7yFpEq-tabs",tab:"medienreaktor-iconselecteditor-7yFpEq-tab",stickyHeader:"medienreaktor-iconselecteditor-7yFpEq-stickyHeader",highlight:"medienreaktor-iconselecteditor-7yFpEq-highlight",flex:"medienreaktor-iconselecteditor-7yFpEq-flex",iconButton:"medienreaktor-iconselecteditor-7yFpEq-iconButton",searchInput:"medienreaktor-iconselecteditor-7yFpEq-searchInput",icon:"medienreaktor-iconselecteditor-7yFpEq-icon",iconList:"medienreaktor-iconselecteditor-7yFpEq-iconList"};var R=u(Y()),J=u(H());function V(e){var o,i,s="";if(typeof e=="string"||typeof e=="number")s+=e;else if(typeof e=="object")if(Array.isArray(e)){var d=e.length;for(o=0;o<d;o++)e[o]&&(i=V(e[o]))&&(s&&(s+=" "),s+=i)}else for(i in e)e[i]&&(s&&(s+=" "),s+=i);return s}function de(){for(var e,o,i=0,s="",d=arguments.length;i<d;i++)(e=arguments[i])&&(o=V(e))&&(s&&(s+=" "),s+=o);return s}var L=de;var ge=e=>({contextNodePath:e.focusedNodePath,dataSourceIdentifier:"medienreaktor-iconselecteditor-icon-sources",dataSourceAdditionalData:e.options.iconSources,dataSourceDisableCaching:!1}),le={iconSources:[]};function D(e){let o={...le,...e.options},{value:i,commit:s,i18nRegistry:d,dataSourcesDataLoader:M}=e,[y,h]=(0,r.useState)(!1),[T,P]=(0,r.useState)(!0),[m,K]=(0,r.useState)([]),[G,f]=(0,r.useState)([]),[x,O]=(0,r.useState)(""),[_,A]=(0,r.useState)(""),[I,F]=(0,r.useState)(null);if((0,r.useEffect)(()=>{M.resolveValue(ge(e),i).then(t=>{if(P(!1),K(t),!t?.iconSources?.[0]||(G.length||(f(t.iconSources[0]),A(t.iconSourceNames[0])),!(i&&!Array.isArray(i)&&typeof i=="object"&&i.sourceName)||!!I))return;let C=t.iconSourceNames.indexOf(i.sourceName);C<0||!t.iconSources[C]||(f(t.iconSources[C]),A(i.sourceName),F(i))})},[o]),T)return r.default.createElement("div",{className:L(a.wrapper,a.loading),title:"Loading"},r.default.createElement(p.Icon,{icon:"spinner",size:"lg",spin:!0}));function $(t){m.iconSources?.[t]&&(f(m.iconSources[t]),A(m.iconSourceNames[t]),O(""))}function ee(t){F(t),h(!1),s({resourceUri:t.resourceUri,sourceName:t.sourceName,label:t.label})}return r.default.createElement(r.default.Fragment,null,r.default.createElement(p.DropDown.Stateless,{isOpen:y,onToggle:()=>h(!y),onClose:()=>!1},r.default.createElement(p.DropDown.Header,null,I?.label||"Select Icon"),r.default.createElement(p.DropDown.Contents,{scrollable:!0,className:a.dropdownContent},r.default.createElement("div",{className:a.stickyHeader},r.default.createElement("div",{className:a.tabs},m.iconSourceNames?.map((t,b)=>r.default.createElement("button",{onClick:()=>$(b),type:"button","data-selected":_===t,"data-selected-source":I?.sourceName===t,key:t,className:a.tab},t))),r.default.createElement("input",{onChange:t=>O(t.target.value),value:x,type:"text",placeholder:"Search...",className:a.searchInput})),r.default.createElement("ul",{className:a.iconList},(G||[]).filter(t=>t?.label?.toLowerCase().includes(x.toLowerCase())).map(t=>{let b=`${t.sourceName}-${t.resourceUri}`;return r.default.createElement("li",{title:t.label,className:a.iconWrapper,key:b},r.default.createElement("button",{onClick:()=>ee(t),type:"button","data-selected":I?.resourceUri===t?.resourceUri,className:a.iconButton},r.default.createElement("span",{className:a.icon,dangerouslySetInnerHTML:{__html:t.icon}})))})))))}D.propTypes={value:n.default.oneOfType([n.default.array,n.default.shape({resourceUri:n.default.string,sourceName:n.default.string,label:n.default.string})]),commit:n.default.func.isRequired,i18nRegistry:n.default.object.isRequired,options:n.default.shape({iconSources:n.default.arrayOf(n.default.shape({name:n.default.string,path:n.default.string}))}).isRequired,focusedNodePath:n.default.string,dataSourcesDataLoader:n.default.object.isRequired};var ue=(0,q.neos)(e=>({i18nRegistry:e.get("i18n"),dataSourcesDataLoader:e.get("dataLoaders").get("DataSources")})),pe=(0,R.connect)(e=>({focusedNodePath:J.selectors.CR.Nodes.focusedNodePathSelector(e)})),Q=ue(pe(D));Z("Medienreaktor.IconSelectEditor:Editor",{},e=>{e.get("inspector").get("editors").set("Medienreaktor.IconSelectEditor/Editor",{component:Q})});})();
+(() => {
+  var __create = Object.create;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __esm = (fn, res) => function __init() {
+    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+  };
+  var __commonJS = (cb, mod) => function __require() {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+    // If the importer is in node compatibility mode or this is not an ESM
+    // file that has been converted to a CommonJS file using a Babel-
+    // compatible transform (i.e. "__esModule" has not been set), then set
+    // "default" to the CommonJS "module.exports" for node compatibility.
+    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+    mod
+  ));
+
+  // node_modules/.pnpm/@neos-project+neos-ui-extensibility@8.3.10/node_modules/@neos-project/neos-ui-extensibility/dist/readFromConsumerApi.js
+  function readFromConsumerApi(key) {
+    return (...args) => {
+      if (window["@Neos:HostPluginAPI"] && window["@Neos:HostPluginAPI"][`@${key}`]) {
+        return window["@Neos:HostPluginAPI"][`@${key}`](...args);
+      }
+      throw new Error("You are trying to read from a consumer api that hasn't been initialized yet!");
+    };
+  }
+  var init_readFromConsumerApi = __esm({
+    "node_modules/.pnpm/@neos-project+neos-ui-extensibility@8.3.10/node_modules/@neos-project/neos-ui-extensibility/dist/readFromConsumerApi.js"() {
+    }
+  });
+
+  // node_modules/.pnpm/@neos-project+neos-ui-extensibility@8.3.10/node_modules/@neos-project/neos-ui-extensibility/dist/shims/vendor/react/index.js
+  var require_react = __commonJS({
+    "node_modules/.pnpm/@neos-project+neos-ui-extensibility@8.3.10/node_modules/@neos-project/neos-ui-extensibility/dist/shims/vendor/react/index.js"(exports, module) {
+      init_readFromConsumerApi();
+      module.exports = readFromConsumerApi("vendor")().React;
+    }
+  });
+
+  // node_modules/.pnpm/@neos-project+neos-ui-extensibility@8.3.10/node_modules/@neos-project/neos-ui-extensibility/dist/shims/vendor/prop-types/index.js
+  var require_prop_types = __commonJS({
+    "node_modules/.pnpm/@neos-project+neos-ui-extensibility@8.3.10/node_modules/@neos-project/neos-ui-extensibility/dist/shims/vendor/prop-types/index.js"(exports, module) {
+      init_readFromConsumerApi();
+      module.exports = readFromConsumerApi("vendor")().PropTypes;
+    }
+  });
+
+  // node_modules/.pnpm/@neos-project+neos-ui-extensibility@8.3.10/node_modules/@neos-project/neos-ui-extensibility/dist/shims/neosProjectPackages/react-ui-components/index.js
+  var require_react_ui_components = __commonJS({
+    "node_modules/.pnpm/@neos-project+neos-ui-extensibility@8.3.10/node_modules/@neos-project/neos-ui-extensibility/dist/shims/neosProjectPackages/react-ui-components/index.js"(exports, module) {
+      init_readFromConsumerApi();
+      module.exports = readFromConsumerApi("NeosProjectPackages")().ReactUiComponents;
+    }
+  });
+
+  // node_modules/.pnpm/@neos-project+neos-ui-extensibility@8.3.10/node_modules/@neos-project/neos-ui-extensibility/dist/shims/neosProjectPackages/neos-ui-decorators/index.js
+  var require_neos_ui_decorators = __commonJS({
+    "node_modules/.pnpm/@neos-project+neos-ui-extensibility@8.3.10/node_modules/@neos-project/neos-ui-extensibility/dist/shims/neosProjectPackages/neos-ui-decorators/index.js"(exports, module) {
+      init_readFromConsumerApi();
+      module.exports = readFromConsumerApi("NeosProjectPackages")().NeosUiDecorators;
+    }
+  });
+
+  // node_modules/.pnpm/@neos-project+neos-ui-extensibility@8.3.10/node_modules/@neos-project/neos-ui-extensibility/dist/shims/vendor/react-redux/index.js
+  var require_react_redux = __commonJS({
+    "node_modules/.pnpm/@neos-project+neos-ui-extensibility@8.3.10/node_modules/@neos-project/neos-ui-extensibility/dist/shims/vendor/react-redux/index.js"(exports, module) {
+      init_readFromConsumerApi();
+      module.exports = readFromConsumerApi("vendor")().reactRedux;
+    }
+  });
+
+  // node_modules/.pnpm/@neos-project+neos-ui-extensibility@8.3.10/node_modules/@neos-project/neos-ui-extensibility/dist/shims/neosProjectPackages/neos-ui-redux-store/index.js
+  var require_neos_ui_redux_store = __commonJS({
+    "node_modules/.pnpm/@neos-project+neos-ui-extensibility@8.3.10/node_modules/@neos-project/neos-ui-extensibility/dist/shims/neosProjectPackages/neos-ui-redux-store/index.js"(exports, module) {
+      init_readFromConsumerApi();
+      module.exports = readFromConsumerApi("NeosProjectPackages")().NeosUiReduxStore;
+    }
+  });
+
+  // node_modules/.pnpm/@neos-project+neos-ui-extensibility@8.3.10/node_modules/@neos-project/neos-ui-extensibility/dist/index.js
+  init_readFromConsumerApi();
+  var dist_default = readFromConsumerApi("manifest");
+
+  // Resources/Private/Editor/IconSelectEditor/index.jsx
+  var import_react = __toESM(require_react());
+  var import_prop_types = __toESM(require_prop_types());
+  var import_react_ui_components = __toESM(require_react_ui_components());
+  var import_neos_ui_decorators = __toESM(require_neos_ui_decorators());
+
+  // Resources/Private/Editor/IconSelectEditor/style.module.css
+  var style_default = { "tab": "medienreaktor-iconselecteditor-7yFpEq-tab", "error": "medienreaktor-iconselecteditor-7yFpEq-error", "disabled": "medienreaktor-iconselecteditor-7yFpEq-disabled", "searchInput": "medienreaktor-iconselecteditor-7yFpEq-searchInput", "stickyHeader": "medienreaktor-iconselecteditor-7yFpEq-stickyHeader", "dropdownContent": "medienreaktor-iconselecteditor-7yFpEq-dropdownContent", "highlight": "medienreaktor-iconselecteditor-7yFpEq-highlight", "iconButton": "medienreaktor-iconselecteditor-7yFpEq-iconButton", "grid": "medienreaktor-iconselecteditor-7yFpEq-grid", "iconList": "medienreaktor-iconselecteditor-7yFpEq-iconList", "loading": "medienreaktor-iconselecteditor-7yFpEq-loading", "icon": "medienreaktor-iconselecteditor-7yFpEq-icon", "list": "medienreaktor-iconselecteditor-7yFpEq-list", "tabs": "medienreaktor-iconselecteditor-7yFpEq-tabs", "flex": "medienreaktor-iconselecteditor-7yFpEq-flex", "color": "medienreaktor-iconselecteditor-7yFpEq-color" };
+
+  // Resources/Private/Editor/IconSelectEditor/index.jsx
+  var import_react_redux = __toESM(require_react_redux());
+  var import_neos_ui_redux_store = __toESM(require_neos_ui_redux_store());
+
+  // node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs
+  function r(e) {
+    var t, f, n = "";
+    if ("string" == typeof e || "number" == typeof e) n += e;
+    else if ("object" == typeof e) if (Array.isArray(e)) {
+      var o = e.length;
+      for (t = 0; t < o; t++) e[t] && (f = r(e[t])) && (n && (n += " "), n += f);
+    } else for (f in e) e[f] && (n && (n += " "), n += f);
+    return n;
+  }
+  function clsx() {
+    for (var e, t, f = 0, n = "", o = arguments.length; f < o; f++) (e = arguments[f]) && (t = r(e)) && (n && (n += " "), n += t);
+    return n;
+  }
+  var clsx_default = clsx;
+
+  // Resources/Private/Editor/IconSelectEditor/index.jsx
+  var getDataLoaderOptionsForProps = (props) => ({
+    contextNodePath: props.focusedNodePath,
+    dataSourceIdentifier: "medienreaktor-iconselecteditor-icon-sources",
+    dataSourceAdditionalData: props.options.iconSources,
+    dataSourceDisableCaching: false
+  });
+  var defaultOptions = {
+    iconSources: []
+  };
+  function Editor(props) {
+    const mergedOptions = { ...defaultOptions, ...props.options };
+    const { value, commit, i18nRegistry, dataSourcesDataLoader } = props;
+    const [isOpen, setIsOpen] = (0, import_react.useState)(false);
+    const [isLoading, setIsLoading] = (0, import_react.useState)(true);
+    const [options, setOptions] = (0, import_react.useState)([]);
+    const [icons, setIcons] = (0, import_react.useState)([]);
+    const [searchString, setSearchString] = (0, import_react.useState)("");
+    const [selectedIconSource, setSelectedIconSource] = (0, import_react.useState)("");
+    const [selectedIcon, setSelectedIcon] = (0, import_react.useState)(null);
+    (0, import_react.useEffect)(() => {
+      dataSourcesDataLoader.resolveValue(getDataLoaderOptionsForProps(props), value).then((values) => {
+        setIsLoading(false);
+        setOptions(values);
+        if (!values?.iconSources?.[0]) {
+          return;
+        }
+        if (!icons.length) {
+          setIcons(values.iconSources[0]);
+          setSelectedIconSource(values.iconSourceNames[0]);
+        }
+        const hasValidValue = value && !Array.isArray(value) && typeof value === "object" && value.sourceName;
+        const hasNoSelectedIcon = !selectedIcon;
+        if (!hasValidValue || !hasNoSelectedIcon) {
+          return;
+        }
+        const sourceIndex = values.iconSourceNames.indexOf(value.sourceName);
+        if (sourceIndex < 0 || !values.iconSources[sourceIndex]) {
+          return;
+        }
+        setIcons(values.iconSources[sourceIndex]);
+        setSelectedIconSource(value.sourceName);
+        setSelectedIcon(value);
+      });
+    }, [mergedOptions]);
+    if (isLoading) {
+      return /* @__PURE__ */ import_react.default.createElement("div", { className: clsx_default(style_default.wrapper, style_default.loading), title: "Loading" }, /* @__PURE__ */ import_react.default.createElement(import_react_ui_components.Icon, { icon: "spinner", size: "lg", spin: true }));
+    }
+    function handleIconSourceSelection(index) {
+      if (!options.iconSources?.[index]) {
+        return;
+      }
+      setIcons(options.iconSources[index]);
+      setSelectedIconSource(options.iconSourceNames[index]);
+      setSearchString("");
+    }
+    function handleIconSelection(icon) {
+      setSelectedIcon(icon);
+      setIsOpen(false);
+      commit({
+        resourceUri: icon.resourceUri,
+        sourceName: icon.sourceName,
+        label: icon.label
+      });
+    }
+    return /* @__PURE__ */ import_react.default.createElement(import_react.default.Fragment, null, /* @__PURE__ */ import_react.default.createElement(import_react_ui_components.DropDown.Stateless, { isOpen, onToggle: () => setIsOpen(!isOpen), onClose: () => false }, /* @__PURE__ */ import_react.default.createElement(import_react_ui_components.DropDown.Header, null, selectedIcon?.label || "Select Icon"), /* @__PURE__ */ import_react.default.createElement(import_react_ui_components.DropDown.Contents, { scrollable: true, className: style_default.dropdownContent }, /* @__PURE__ */ import_react.default.createElement("div", { className: style_default.stickyHeader }, /* @__PURE__ */ import_react.default.createElement("div", { className: style_default.tabs }, options.iconSourceNames?.map(
+      (option, index) => /* @__PURE__ */ import_react.default.createElement(
+        "button",
+        {
+          onClick: () => handleIconSourceSelection(index),
+          type: "button",
+          "data-selected": selectedIconSource === option,
+          "data-selected-source": selectedIcon?.sourceName === option,
+          key: option,
+          className: style_default.tab
+        },
+        option
+      )
+    )), /* @__PURE__ */ import_react.default.createElement(
+      "input",
+      {
+        onChange: (e) => setSearchString(e.target.value),
+        value: searchString,
+        type: "text",
+        placeholder: "Search...",
+        className: style_default.searchInput
+      }
+    )), /* @__PURE__ */ import_react.default.createElement("ul", { className: style_default.iconList }, (icons || []).filter((icon) => icon?.label?.toLowerCase().includes(searchString.toLowerCase())).map((item) => {
+      const key = `${item.sourceName}-${item.resourceUri}`;
+      return /* @__PURE__ */ import_react.default.createElement("li", { title: item.label, className: style_default.iconWrapper, key }, /* @__PURE__ */ import_react.default.createElement(
+        "button",
+        {
+          onClick: () => handleIconSelection(item),
+          type: "button",
+          "data-selected": selectedIcon?.resourceUri === item?.resourceUri,
+          className: style_default.iconButton
+        },
+        /* @__PURE__ */ import_react.default.createElement(
+          "span",
+          {
+            className: style_default.icon,
+            dangerouslySetInnerHTML: { __html: item.icon }
+          }
+        )
+      ));
+    })))));
+  }
+  Editor.propTypes = {
+    value: import_prop_types.default.oneOfType([
+      import_prop_types.default.array,
+      import_prop_types.default.shape({
+        resourceUri: import_prop_types.default.string,
+        sourceName: import_prop_types.default.string,
+        label: import_prop_types.default.string
+      })
+    ]),
+    commit: import_prop_types.default.func.isRequired,
+    i18nRegistry: import_prop_types.default.object.isRequired,
+    options: import_prop_types.default.shape({
+      iconSources: import_prop_types.default.arrayOf(
+        import_prop_types.default.shape({
+          name: import_prop_types.default.string,
+          path: import_prop_types.default.string
+        })
+      )
+    }).isRequired,
+    focusedNodePath: import_prop_types.default.string,
+    dataSourcesDataLoader: import_prop_types.default.object.isRequired
+  };
+  var neosifier = (0, import_neos_ui_decorators.neos)((globalRegistry) => ({
+    i18nRegistry: globalRegistry.get("i18n"),
+    dataSourcesDataLoader: globalRegistry.get("dataLoaders").get("DataSources")
+  }));
+  var connector = (0, import_react_redux.connect)((state) => ({
+    focusedNodePath: import_neos_ui_redux_store.selectors.CR.Nodes.focusedNodePathSelector(state)
+  }));
+  var IconSelectEditor_default = neosifier(connector(Editor));
+
+  // Resources/Private/Editor/manifest.js
+  dist_default("Medienreaktor.IconSelectEditor:Editor", {}, (globalRegistry) => {
+    const editorsRegistry = globalRegistry.get("inspector").get("editors");
+    editorsRegistry.set("Medienreaktor.IconSelectEditor/Editor", {
+      component: IconSelectEditor_default
+    });
+  });
+})();
 //# sourceMappingURL=Plugin.js.map

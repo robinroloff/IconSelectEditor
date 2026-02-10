@@ -129,6 +129,7 @@
 
     & svg {
         fill: #ffffff;
+        color: #ffffff;
         max-height: 35px;
     }
 }
